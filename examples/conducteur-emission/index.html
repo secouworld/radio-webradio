@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conducteur de webradio hors ligne : organiser les séquences, horaires et durées sans envoyer de données.">
+  <title>Conducteur — atelier radio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="planner.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au conducteur</a>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Atelier radio, accueil">ATELIER<span>RADIO</span></a>
+    <span class="offline-label"><span aria-hidden="true">●</span> HORS LIGNE · LOCAL</span>
+  </header>
+
+  <main id="main">
+    <section class="intro">
+      <p class="eyebrow">OUTIL DE PRÉPARATION GRATUIT</p>
+      <h1>Le conducteur<br><span>de votre émission.</span></h1>
+      <p>Organisez les séquences et leurs horaires. Rien n’est envoyé, sauvegardé ou diffusé par cet outil.</p>
+    </section>
+
+    <section class="planner" aria-labelledby="titre-plan">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">VOTRE PLAN</p>
+          <h2 id="titre-plan">Séquences à l’antenne</h2>
+        </div>
+        <label class="start-time">Début de l’émission
+          <input id="start-time" type="time" value="09:00">
+        </label>
+      </div>
+
+      <form id="segment-form" class="add-form">
+        <label class="field-title" for="segment-title">Titre de la séquence</label>
+        <input id="segment-title" name="title" type="text" maxlength="100" required placeholder="Ex. ouverture, entretien, chronique">
+        <div class="form-bottom">
+          <label for="segment-duration">Durée (minutes)
+            <input id="segment-duration" name="duration" type="number" min="1" max="240" step="1" required value="5">
+          </label>
+          <button type="submit" class="button button-primary">Ajouter la séquence <span aria-hidden="true">+</span></button>
+        </div>
+      </form>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Séquence</th><th>Début</th><th>Fin</th><th>Durée</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+          <tbody id="segments"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="empty">Aucune séquence. Ajoutez-en une pour commencer votre conducteur.</p>
+
+      <div class="summary">
+        <p><span>Durée totale</span><strong id="total">0 min</strong></p>
+        <div class="actions">
+          <button id="export" class="button button-secondary" type="button" disabled>Télécharger en CSV</button>
+          <button id="clear" class="button button-quiet" type="button" disabled>Effacer le conducteur</button>
+        </div>
+      </div>
+      <p class="privacy-note">Les séquences restent en mémoire dans cette page. Actualiser ou fermer l’onglet les efface.</p>
+    </section>
+
+    <aside class="notice">
+      <strong>Important — droits de diffusion</strong>
+      <p>Ce planificateur ne diffuse aucun contenu et ne vérifie aucun droit. Obtenez les autorisations nécessaires pour chaque musique, extrait, voix et territoire avant toute diffusion. Un logiciel gratuit ne rend pas les contenus audio libres de droits.</p>
+      <a href="../../docs/CONDUCTEUR-ET-DROITS.md">Lire le guide des droits et des coûts</a>
+    </aside>
+  </main>
+  <footer>Outil pédagogique local · Aucun audio ni flux fourni · <a href="../../README.md">Documentation</a></footer>
+</body>
+</html>

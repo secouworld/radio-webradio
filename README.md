@@ -7,21 +7,15 @@
 ## Description
 Projet logiciel pour organiser une webradio et ses programmes.
 
-## Domaines / Métiers / Consoles concernés
-- Radio
-- webradio et podcasts
+## Outil de conducteur hors ligne
 
-## Fonctionnalités prévues
-- Programmation et catalogue audio
+`examples/conducteur-emission/` contient un petit planificateur gratuit de séquences : ajoutez des titres et durées, fixez l’heure de départ, voyez les horaires cumulés et exportez le conducteur en CSV. Il fonctionne dans un navigateur sans connexion, sans audio fourni et sans conservation des données après fermeture ou actualisation.
 
-## Structure du dépôt
-- `docs/` : documentation associée
-- `src/` : squelette du code principal (Logiciel)
-- `scripts/` : squelette utilitaire (Utilitaires)
-- `assets/` : emplacement de ressources (Autre)
+Ouvrir `examples/conducteur-emission/index.html` directement ou lancer `python src/main.py` depuis la racine du dépôt. Le serveur de prévisualisation se lie uniquement à `127.0.0.1`; `python src/main.py --port 8080` permet de choisir un autre port. Il est uniquement destiné à l’aperçu local, pas à l’hébergement sur Internet.
 
-## Statut
-🚧 Squelette prévu — fonctionnalités non implémentées. Synchronisé avec GITHUB_PROJECTS_SYNC.md.
+Voir le [guide du conducteur et des droits de diffusion](docs/CONDUCTEUR-ET-DROITS.md). Les outils de diffusion libres comme AzuraCast et Icecast sont décrits dans [`RESSOURCES.md`](RESSOURCES.md); leurs coûts d’hébergement, de bande passante et les droits des contenus restent séparés.
+
+Le conducteur ne diffuse aucun flux, ne télécharge aucun média et ne détermine pas les droits de diffusion.
 
 ## Classement et suivi
 
